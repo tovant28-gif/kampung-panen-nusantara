@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#0a2e3f;font-family:'Segoe UI',system-ui,sans-serif;color:#fff}
 #wrap{position:fixed;inset:0}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hud{position:absolute;top:8px;left:8px;background:rgba(20,40,25,.82);border:2px solid #d9a441;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45;pointer-events:none;min-width:190px}
 .hud b{color:#ffd97a}
 .bar{height:10px;background:#333;border-radius:5px;overflow:hidden;margin-top:3px}
@@ -16,10 +16,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tool{width:52px;height:52px;border-radius:10px;background:#2c4a33;border:2px solid transparent;color:#fff;font-size:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tool small{font-size:9px}
 .tool.on{border-color:#ffd97a;background:#486b3a}
-#act{position:absolute;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;background:#d9a441;border:3px solid #fff3;color:#3a2400;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 14px #0008}
-#joy{position:absolute;left:18px;bottom:92px;width:110px;height:110px;border-radius:50%;background:#ffffff22;border:2px solid #fff5}
-#stick{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#ffffffaa}
+#act{position:absolute;right:16px;bottom:104px;width:98px;height:98px;touch-action:none;border-radius:50%;background:#d9a441;border:3px solid #fff3;color:#3a2400;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 14px #0008}
+#joy{position:absolute;left:14px;bottom:96px;width:152px;height:152px;border-radius:50%;background:#ffffff22;border:3px solid #fff6;touch-action:none}
+#stick{position:absolute;left:45px;top:45px;width:62px;height:62px;border-radius:50%;background:#ffffffaa}
 #mute{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:12px;background:rgba(20,40,25,.85);border:2px solid #d9a441;color:#fff;font-size:20px;cursor:pointer}
+#mapBtn{position:absolute;top:172px;right:8px;width:52px;height:52px;border-radius:12px;background:rgba(20,40,25,.85);border:2px solid #d9a441;color:#fff;font-size:13px;font-weight:800;cursor:pointer;touch-action:none}
+#mapWrap{position:absolute;inset:0;background:#0b3a54;z-index:8;display:none;flex-direction:column}
+#mapWrap.open{display:flex}
+#mapHead{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+#mapHead h2{font-size:19px;flex:1}
+#mapClose{padding:10px 18px;border:none;border-radius:10px;background:#d9a441;color:#3a2400;font-weight:800;font-size:15px;cursor:pointer}
+#mapCv{position:relative;inset:auto;flex:1 1 0;min-height:0;width:100%;height:auto;touch-action:none}
+#mapLegend{padding:8px 14px 14px;color:#e8f4ff;font-size:13px;line-height:1.6}
+#povBtn{position:absolute;top:112px;right:8px;width:52px;height:52px;border-radius:12px;background:rgba(20,40,25,.85);border:2px solid #d9a441;color:#fff;font-size:22px;cursor:pointer;touch-action:none}
 #menuBtn{position:absolute;top:60px;right:8px;width:44px;height:44px;border-radius:12px;background:rgba(20,40,25,.85);border:2px solid #d9a441;color:#fff;font-size:20px;cursor:pointer}
 #toast{position:absolute;top:14%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.78);padding:10px 18px;border-radius:12px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90vw}
 .panel{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:5}
@@ -37,21 +46,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #title p{max-width:560px;margin:12px 0;line-height:1.6;font-size:16px}
 .big{padding:14px 34px;font-size:20px;border:none;border-radius:14px;background:#2ea043;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:5px}
 .big.alt{background:#d9a441;color:#3a2400;box-shadow:0 5px 0 #8a5a00}
-@media (max-height:500px){.hud{font-size:12px;min-width:160px}.tool{width:44px;height:44px}#act{bottom:78px;width:64px;height:64px}#joy{bottom:78px;width:92px;height:92px}#stick{left:28px;top:28px}}
+@media (max-height:500px){.hud{font-size:12px;min-width:160px}.tool{width:44px;height:44px}#act{bottom:70px;width:86px;height:86px;right:14px}#joy{bottom:62px;width:126px;height:126px;left:12px}#stick{left:34px;top:34px;width:58px;height:58px}}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
 <div class="hud" id="hud"></div>
-<button id="mute">🔊</button><button id="menuBtn">🎒</button>
+<button id="mute">🔊</button><button id="menuBtn">🎒</button><button id="povBtn" title="Mode drone / tampilan atas">🚁</button><button id="mapBtn" title="Lihat peta Indonesia">🗺️<br>PETA</button>
 <div id="toast"></div>
 <div id="joy"><div id="stick"></div></div>
 <button id="act">AKSI</button>
 <div id="tools"></div>
+<div id="mapWrap"><div id="mapHead"><h2>🗺️ Peta Kampung Panen Nusantara</h2><button id="mapClose">✕ Tutup</button></div>
+<canvas id="mapCv"></canvas>
+<div id="mapLegend">🔴 Kamu &nbsp;•&nbsp; 🟡 Warga (nama) &nbsp;•&nbsp; 🏠 Rumah &nbsp;•&nbsp; 🛒 Pasar &nbsp;•&nbsp; 🐄 Kandang &nbsp;•&nbsp; 🌾 Kebun &nbsp;•&nbsp; ⛏️ Tambang Kalimantan<br>👆 Ketuk titik di peta: karakter jalan sendiri ke sana.</div></div>
 <div class="panel" id="panel"><div class="card" id="card"></div></div>
 <div id="title">
 <h1>🌾 Kampung Panen<br>Nusantara 🇮🇩</h1>
 <p>Warisan kebun dari kakek menunggumu di desa berbentuk peta Indonesia! Bertani, berkebun, beternak, memancing, menambang, berkenalan dengan warga berbaju adat dari berbagai daerah — sampai menikah dan punya anak.</p>
-<p>🎮 Gerak: WASD / panah / joystick &nbsp;•&nbsp; Aksi: E / Spasi / tombol AKSI<br>Naik perahu otomatis saat menyeberang laut ⛵</p>
+<p>🎮 Gerak: ketuk tujuan / joystick besar / WASD &nbsp;•&nbsp; Aksi: tombol AKSI besar / E / Spasi<br>Ketuk warga/bangunan: jalan sendiri lalu beraksi 👆 • Tombol 🚁: mode drone dari belakang karakter ↔ tampilan atas • Tombol PETA: lihat peta Indonesia<br>Naik perahu otomatis saat menyeberang laut ⛵</p>
 <button class="big" id="playBtn">▶ Main</button>
 <button class="big alt" id="newBtn">🌱 Baru dari Awal</button>
 </div>
@@ -122,7 +134,7 @@ const BUILDINGS=[
 // ---------- STATE ----------
 const DEF=()=>({px:19.5,py:24,dir:1,day:1,season:0,clock:360,energy:100,money:600,
  inv:{},seeds:{padi:6,jagung:3,cabai:2},plots:{},animals:[{t:'ayam',x:15,y:24,prod:0,fed:0},{t:'ayam',x:15.8,y:24.6,prod:0,fed:0}],
- hearts:{},spouse:null,child:0,childAge:0,marriedDay:0,tool:'tangan',seedSel:'padi',muted:0,started:0});
+ hearts:{},pov:0,spouse:null,child:0,childAge:0,marriedDay:0,tool:'tangan',seedSel:'padi',muted:0,started:0});
 let S=DEF();
 try{const s=localStorage.getItem('kpn-save');if(s)S=Object.assign(DEF(),JSON.parse(s))}catch(e){}
 function save(){try{localStorage.setItem('kpn-save',JSON.stringify(S))}catch(e){}}
@@ -158,14 +170,121 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 const joy=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;
 function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy),max=r.width/2-8;
- if(d>max){dx*=max/d;dy*=max/d}stick.style.left=(r.width/2-20+dx)+'px';stick.style.top=(r.height/2-20+dy)+'px';
- joyVec={x:dx/max,y:dy/max}}
+ let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy),max=r.width/2-6;
+ if(d>max){dx*=max/d;dy*=max/d}
+ const sw=stick.offsetWidth;
+ stick.style.left=(r.width/2-sw/2+dx)+'px';stick.style.top=(r.height/2-sw/2+dy)+'px';
+ let vx=dx/max,vy=dy/max;const m=Math.hypot(vx,vy);
+ if(m<0.08){vx=0;vy=0}else{ // arah 8 penjuru, kecepatan sebanding dorongan
+  const ang=Math.round(Math.atan2(vy,vx)/(Math.PI/4))*(Math.PI/4);
+  const mag=Math.min(1,(m-0.08)/0.92);
+  vx=Math.cos(ang)*mag;vy=Math.sin(ang)*mag}
+ joyVec={x:vx,y:vy};if(vx||vy)clearTarget()}
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
-const joyEnd=()=>{joyId=null;joyVec={x:0,y:0};stick.style.left='35px';stick.style.top='35px'};
+const joyEnd=()=>{joyId=null;joyVec={x:0,y:0};stick.style.left='';stick.style.top=''};
 joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
 document.getElementById('act').onclick=()=>action();
+// ---------- TAP-TO-MOVE ----------
+let camX=0,camY=0,camInit=false,curZoom=1,moveTarget=null,movePath=[],pendingAction=false,vel={x:0,y:0};
+function clearTarget(){moveTarget=null;movePath=[];pendingAction=false}
+function tileBlocked(x,y){if(x<1||y<1||x>=MW-1||y>=MH-1)return true;
+ if(BUILDINGS.some(b=>x+0.5>b.x&&x+0.5<b.x+b.w&&y+0.5>b.y+0.4&&y+0.5<b.y+b.h))return true;
+ if(ROCKS.some(r=>r.alive&&r.x===x&&r.y===y))return true;
+ return false}
+function findPath(tx,ty){ // Dijkstra: hindari bangunan/batu, air mahal (naik perahu hanya bila perlu)
+ const sx=Math.floor(S.px),sy=Math.floor(S.py);
+ if(tileBlocked(tx,ty)){let best=null,bd=1e9;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=tx+dx,ny=ty+dy;
+   if(!tileBlocked(nx,ny)){const d=Math.hypot(nx-sx,ny-sy);if(d<bd){bd=d;best=[nx,ny]}}}
+  if(!best)return[];[tx,ty]=best}
+ const key=(x,y)=>y*MW+x,dist=new Map([[key(sx,sy),0]]),prev=new Map(),open=[[0,sx,sy]];
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+ while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;
+  const[c,x,y]=open.splice(bi,1)[0];
+  if(x===tx&&y===ty)break;
+  if(c>(dist.get(key(x,y))??1e9))continue;
+  for(const[dx,dy]of dirs){const nx=x+dx,ny=y+dy;
+   if(tileBlocked(nx,ny))continue;
+   if(dx&&dy&&(tileBlocked(x+dx,y)||tileBlocked(x,y+dy)))continue;
+   let cost=(dx&&dy)?1.414:1;
+   if(tiles[ny][nx]==='water')cost+=6; // sebisa mungkin tetap di darat
+   const nc=c+cost,k=key(nx,ny);
+   if(nc<(dist.get(k)??1e9)){dist.set(k,nc);prev.set(k,[x,y]);open.push([nc,nx,ny])}}}
+ if(!prev.has(key(tx,ty))&&!(sx===tx&&sy===ty))return[];
+ const path=[];let cur=[tx,ty];
+ while(!(cur[0]===sx&&cur[1]===sy)){path.unshift({x:cur[0]+0.5,y:cur[1]+0.5});cur=prev.get(key(cur[0],cur[1]));if(!cur)break}
+ return path}
+function togglePOV(){S.pov=S.pov?0:1;save();beep(S.pov?880:520,.08);
+ document.getElementById('povBtn').textContent=S.pov?'🔝':'🚁';
+ toast(S.pov?'🚁 Mode drone: kamera mengikuti dari belakang-atas karakter':'🔝 Tampilan atas')}
+document.getElementById('povBtn').onclick=()=>{audio();togglePOV()};
+addEventListener('keydown',e=>{if(e.key==='v'||e.key==='V')togglePOV()});
+cv.addEventListener('pointerdown',e=>{if(!S.started||panel.classList.contains('open')||mapOpen)return;
+ const wx=((e.clientX-W/2)/curZoom+W/2+camX)/T,wy=((e.clientY-H/2)/curZoom+H/2+camY)/T;
+ // ketuk warga/bangunan/hewan/batu: jalan mendekat lalu otomatis beraksi
+ let act=false;
+ if(NPCS.some(n=>Math.hypot(n.x-wx,n.y-wy)<1.1))act=true;
+ if(BUILDINGS.some(b=>wx>b.x&&wx<b.x+b.w&&wy>b.y&&wy<b.y+b.h))act=true;
+ if(S.animals.some(a=>Math.hypot(a.x-wx,a.y-wy)<1))act=true;
+ if(ROCKS.some(r=>r.alive&&Math.hypot(r.x+.5-wx,r.y+.5-wy)<1))act=true;
+ movePath=findPath(Math.floor(wx),Math.floor(wy));
+ moveTarget={x:wx,y:wy};pendingAction=act;
+ if(!movePath.length&&Math.hypot(wx-S.px,wy-S.py)>1.2){toast('🚧 Jalan ke sana terhalang');clearTarget()}
+ beep(520,.05)});
+// ---------- MODE PETA ----------
+let mapOpen=false;
+const mapWrap=document.getElementById('mapWrap'),mapCv=document.getElementById('mapCv'),mctx=mapCv.getContext('2d');
+let mapScale=1,mapOX=0,mapOY=0;
+function drawMap(){const r=mapCv.getBoundingClientRect();
+ mapCv.width=r.width*DPR;mapCv.height=r.height*DPR;mctx.setTransform(DPR,0,0,DPR,0,0);
+ mapScale=Math.min(r.width/MW,r.height/MH);
+ mapOX=(r.width-MW*mapScale)/2;mapOY=(r.height-MH*mapScale)/2;
+ mctx.fillStyle='#1b6ca8';mctx.fillRect(0,0,r.width,r.height);
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=tiles[y][x];if(t==='water')continue;
+  mctx.fillStyle=t==='sand'?'#eed9a4':t==='soil'?'#7a4a21':'#4c8a4f';
+  mctx.fillRect(mapOX+x*mapScale,mapOY+y*mapScale,mapScale+0.6,mapScale+0.6)}
+ const P=(x,y)=>[mapOX+x*mapScale,mapOY+y*mapScale];
+ mctx.font='bold '+Math.max(11,mapScale*0.62)+'px sans-serif';mctx.textAlign='center';
+ mctx.fillStyle='rgba(255,255,255,.85)';
+ [['SUMATRA',8,9],['JAWA',21,29.5],['KALIMANTAN',33,5.2],['SULAWESI',45,8.6],['PAPUA',59,21.5],['BALI',28.5,25.6]].forEach(([n,x,y])=>{const[a,b]=P(x,y);mctx.fillText(n,a,b)});
+ // lokasi penting
+ BUILDINGS.forEach(b=>{const[a,c]=P(b.x+b.w/2,b.y+b.h/2);
+  mctx.font=Math.max(15,mapScale*0.95)+'px serif';mctx.fillText(b.label,a,c+5)});
+ const[fx,fy]=P(FARM.x+FARM.w/2,FARM.y+FARM.h/2);
+ mctx.font=Math.max(15,mapScale*0.95)+'px serif';mctx.fillText('🌾',fx,fy+5);
+ ROCKS.forEach(rk=>{if(!rk.alive)return;const[a,c]=P(rk.x+.5,rk.y+.5);
+  mctx.fillStyle='#9ca3af';mctx.beginPath();mctx.arc(a,c,Math.max(2.5,mapScale*0.2),0,7);mctx.fill()});
+ const[tx,ty]=P(34,9);mctx.font=Math.max(14,mapScale*0.9)+'px serif';mctx.fillText('⛏️',tx,ty);
+ // NPC
+ NPCS.forEach(n=>{const[a,c]=P(n.x,n.y);
+  mctx.fillStyle='#ffd97a';mctx.strokeStyle='#7c4a00';mctx.lineWidth=1.5;
+  mctx.beginPath();mctx.arc(a,c,Math.max(4,mapScale*0.3),0,7);mctx.fill();mctx.stroke();
+  mctx.font='bold '+Math.max(10,mapScale*0.55)+'px sans-serif';
+  mctx.fillStyle='#fff';mctx.strokeStyle='rgba(0,0,0,.7)';mctx.lineWidth=3;
+  mctx.strokeText(n.n,a,c-Math.max(7,mapScale*0.45));mctx.fillText(n.n,a,c-Math.max(7,mapScale*0.45))});
+ // pemain
+ const[px2,py2]=P(S.px,S.py),pulse=8+Math.sin(performance.now()/220)*3;
+ mctx.strokeStyle='#ff3b30';mctx.lineWidth=3;
+ mctx.beginPath();mctx.arc(px2,py2,pulse,0,7);mctx.stroke();
+ mctx.fillStyle='#ff3b30';mctx.beginPath();mctx.arc(px2,py2,5.5,0,7);mctx.fill();
+ mctx.font='bold 12px sans-serif';mctx.fillStyle='#fff';mctx.strokeStyle='rgba(0,0,0,.7)';mctx.lineWidth=3;
+ mctx.strokeText('KAMU',px2,py2-14);mctx.fillText('KAMU',px2,py2-14)}
+let mapAnim=null;
+function openMap(){mapOpen=true;mapWrap.classList.add('open');beep(660,.07);
+ const tick=()=>{if(!mapOpen)return;drawMap();mapAnim=requestAnimationFrame(tick)};tick()}
+function closeMap(){mapOpen=false;mapWrap.classList.remove('open');if(mapAnim)cancelAnimationFrame(mapAnim)}
+document.getElementById('mapBtn').onclick=()=>{audio();S.started?openMap():toast('Mulai main dulu ya 🌾')};
+document.getElementById('mapClose').onclick=closeMap;
+addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){mapOpen?closeMap():(S.started&&openMap())}
+ if(e.key==='Escape'&&mapOpen)closeMap()});
+mapCv.addEventListener('pointerdown',e=>{const r=mapCv.getBoundingClientRect();
+ const wx=(e.clientX-r.left-mapOX)/mapScale,wy=(e.clientY-r.top-mapOY)/mapScale;
+ if(wx<0||wy<0||wx>=MW||wy>=MH)return;
+ movePath=findPath(Math.floor(wx),Math.floor(wy));
+ moveTarget={x:wx,y:wy};pendingAction=false;
+ if(movePath.length){closeMap();toast('🧭 Jalan ke tujuan di peta...')}
+ else{clearTarget();toast('🚧 Tujuan itu tidak bisa dicapai')}});
 // ---------- PANEL ----------
 const panel=document.getElementById('panel'),card=document.getElementById('card');
 function openPanel(html){card.innerHTML=html;panel.classList.add('open')}
@@ -187,7 +306,7 @@ function facedTile(){return{x:Math.floor(S.px+(S.fx||0)*.8),y:Math.floor(S.py+(S
 function spend(e){if(S.energy<e){toast('😫 Capek banget! Tidur di rumah dulu.');return 0}S.energy-=e;return 1}
 function give(k,n){S.inv[k]=(S.inv[k]||0)+n}
 let fishing=null;
-function action(){if(!S.started||panel.classList.contains('open'))return;audio();
+function action(){if(!S.started||panel.classList.contains('open')||mapOpen)return;audio();
  if(fishing){finishFish();return}
  const f=facedTile(),key=f.x+','+f.y;
  // NPC terdekat
@@ -310,13 +429,22 @@ function drawPerson(x,y,c,c2,hat,scale=1,label=''){const s=T*scale;
   ctx.beginPath();ctx.roundRect(-w/2,-s*.95+bob,w,16,8);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(label,0,-s*.95+bob+12)}
  ctx.restore()}
 function draw(){frame++;
- const camX=Math.max(0,Math.min(MW*T-W,S.px*T-W/2))+(shake?(Math.random()-.5)*shake:0);
- const camY=Math.max(0,Math.min(MH*T-H,S.py*T-H/2))+(shake?(Math.random()-.5)*shake:0);
+ const tz=S.pov?(W<H?2.3:2.0):1; // drone = kamera dekat di belakang-atas karakter
+ curZoom+=(tz-curZoom)*0.08;
+ const vw=W/curZoom,vh=H/curZoom;
+ const look=S.pov?95:0; // drone di belakang: pandangan terbuka ke arah hadap, karakter di bawah-tengah layar
+ const tcx=Math.max(0,Math.min(Math.max(0,MW*T-vw),S.px*T-vw/2+(S.fx||0)*look));
+ const tcy=Math.max(0,Math.min(Math.max(0,MH*T-vh),S.py*T-vh/2+(S.fy||0)*look));
+ if(!camInit){camX=tcx;camY=tcy;camInit=true}
+ camX+=(tcx-camX)*0.12;camY+=(tcy-camY)*0.12; // kamera mengikuti halus
+ const shx=shake?(Math.random()-.5)*shake:0,shy=shake?(Math.random()-.5)*shake:0;
+ const camXv=camX+shx,camYv=camY+shy;
  if(shake)shake*=.85;if(shake<.3)shake=0;
- const x0=Math.max(0,Math.floor(camX/T)),x1=Math.min(MW-1,Math.ceil((camX+W)/T));
- const y0=Math.max(0,Math.floor(camY/T)),y1=Math.min(MH-1,Math.ceil((camY+H)/T));
+ ctx.save();ctx.translate(W/2,H/2);ctx.scale(curZoom,curZoom);ctx.translate(-W/2,-H/2);
+ const x0=Math.max(0,Math.floor((camXv-(W-vw)/2)/T)),x1=Math.min(MW-1,Math.ceil((camXv+(W+vw)/2)/T));
+ const y0=Math.max(0,Math.floor((camYv-(H-vh)/2)/T)),y1=Math.min(MH-1,Math.ceil((camYv+(H+vh)/2)/T));
  const seasonTint=['#3f7d44','#7d9b3f','#5d8a4a','#6f9a3a'][S.season];
- for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=tiles[y][x],sx=x*T-camX,sy=y*T-camY;
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=tiles[y][x],sx=x*T-camXv,sy=y*T-camYv;
   if(t==='water'){ctx.fillStyle='#1b6ca8';ctx.fillRect(sx,sy,T+1,T+1);
    ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();
    const wob=Math.sin(frame*.05+x*1.3+y)*3;ctx.moveTo(sx+4,sy+T/2+wob);ctx.quadraticCurveTo(sx+T/2,sy+T/2-4+wob,sx+T-4,sy+T/2+wob);ctx.stroke()}
@@ -331,16 +459,16 @@ function draw(){frame++;
   else{ctx.fillStyle=((x+y)%2)?seasonTint:'#4c8a4f';if(S.season===1)ctx.fillStyle=((x+y)%2)?'#8aa34a':'#7d9b3f';
    ctx.fillRect(sx,sy,T+1,T+1)}}
  // pohon
- for(const tr of TREES){const sx=tr.x*T-camX,sy=tr.y*T-camY;if(sx<-50||sy<-60||sx>W+50||sy>H+50)continue;
+ for(const tr of TREES){const sx=tr.x*T-camXv,sy=tr.y*T-camYv;if(sx<-W||sy<-H||sx>W*2||sy>H*2)continue;
   ctx.fillStyle='#6b4423';ctx.fillRect(sx-3,sy,6,12*tr.s);
   ctx.fillStyle='#1e6b34';ctx.beginPath();ctx.arc(sx,sy-8*tr.s,15*tr.s,0,7);ctx.fill();
   ctx.fillStyle='#2e8b47';ctx.beginPath();ctx.arc(sx-7*tr.s,sy-14*tr.s,10*tr.s,0,7);ctx.fill()}
  // batu tambang
- for(const r of ROCKS){if(!r.alive)continue;const sx=r.x*T-camX,sy=r.y*T-camY;
+ for(const r of ROCKS){if(!r.alive)continue;const sx=r.x*T-camXv,sy=r.y*T-camYv;
   ctx.fillStyle='#6b7280';ctx.beginPath();ctx.moveTo(sx+4,sy+T-4);ctx.lineTo(sx+T/2,sy+4);ctx.lineTo(sx+T-4,sy+T-4);ctx.closePath();ctx.fill();
   ctx.fillStyle='#facc15';ctx.font='13px serif';ctx.textAlign='center';ctx.fillText('✦',sx+T/2,sy+T*.66)}
  // bangunan (joglo)
- for(const b of BUILDINGS){const sx=b.x*T-camX,sy=b.y*T-camY,bw=b.w*T,bh=b.h*T;
+ for(const b of BUILDINGS){const sx=b.x*T-camXv,sy=b.y*T-camYv,bw=b.w*T,bh=b.h*T;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(sx+4,sy+bh-4,bw,8);
   ctx.fillStyle=b.c;ctx.fillRect(sx,sy+bh*.35,bw,bh*.65);
   ctx.fillStyle=b.roof;ctx.beginPath();ctx.moveTo(sx-8,sy+bh*.42);ctx.lineTo(sx+bw/2,sy-bh*.28);ctx.lineTo(sx+bw+8,sy+bh*.42);ctx.closePath();ctx.fill();
@@ -348,26 +476,40 @@ function draw(){frame++;
   ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';
   ctx.fillText(b.label+' '+b.n.split(' ')[0],sx+bw/2,sy-bh*.34)}
  // hewan
- for(const a of S.animals){const sx=a.x*T-camX,sy=a.y*T-camY;
+ for(const a of S.animals){const sx=a.x*T-camXv,sy=a.y*T-camYv;
   ctx.font='26px serif';ctx.textAlign='center';
   ctx.fillText({ayam:'🐔',sapi:'🐄',kambing:'🐐'}[a.t],sx,sy+10);
   if(a.prod){ctx.font='15px serif';ctx.fillText('💛',sx+14,sy-12)}}
  // NPC
- for(const n of NPCS){const sx=n.x*T-camX,sy=n.y*T-camY;if(sx<-60||sy<-80||sx>W+60||sy>H+60)continue;
+ for(const n of NPCS){const sx=n.x*T-camXv,sy=n.y*T-camYv;if(sx<-W||sy<-H||sx>W*2||sy>H*2)continue;
   drawPerson(sx,sy,n.c,n.c2,n.hat,1,n.n+(S.spouse===n.id?' 💍':''))}
  // anak
- if(S.child){const sx=(19+Math.sin(frame*.01)*.8)*T-camX,sy=23.4*T-camY;
+ if(S.child){const sx=(19+Math.sin(frame*.01)*.8)*T-camXv,sy=23.4*T-camYv;
   drawPerson(sx,sy,'#f472b6','#fff','bunga',.55,'Anakmu 👶')}
  // pemain (+perahu di air)
- const px=S.px*T-camX,py=S.py*T-camY;
+ const px=S.px*T-camXv,py=S.py*T-camYv;
  const onWater=tiles[Math.floor(S.py)]&&tiles[Math.floor(S.py)][Math.floor(S.px)]==='water';
  if(onWater){ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.ellipse(px,py+14,26,10,0,0,7);ctx.fill();
   ctx.fillStyle='#d9a441';ctx.fillRect(px-2,py-16,4,26);
   ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(px+3,py-16);ctx.lineTo(px+20,py+6);ctx.lineTo(px+3,py+6);ctx.fill()}
- drawPerson(px,py,'#2563eb','#dc2626','caping',1.05,'Kamu');
+ if(S.pov){const fa=Math.atan2(S.fy||1,S.fx||0);
+  ctx.fillStyle='rgba(255,217,122,.28)';
+  ctx.beginPath();ctx.moveTo(px,py+6);
+  ctx.arc(px,py+6,T*1.5,fa-.42,fa+.42);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffd97a';ctx.beginPath();
+  ctx.moveTo(px+Math.cos(fa)*T*.95,py+6+Math.sin(fa)*T*.95);
+  ctx.lineTo(px+Math.cos(fa+2.6)*13,py+6+Math.sin(fa+2.6)*13);
+  ctx.lineTo(px+Math.cos(fa-2.6)*13,py+6+Math.sin(fa-2.6)*13);ctx.closePath();ctx.fill()}
+ drawPerson(px,py,'#2563eb','#dc2626','caping',S.pov?1.3:1.05,'Kamu');
  // indikator target
  const f=facedTile();ctx.strokeStyle='rgba(255,217,122,.9)';ctx.lineWidth=2;
- ctx.strokeRect(f.x*T-camX+2,f.y*T-camY+2,T-4,T-4);
+ ctx.strokeRect(f.x*T-camXv+2,f.y*T-camYv+2,T-4,T-4);
+ if(moveTarget){const mx=moveTarget.x*T-camXv,my=moveTarget.y*T-camYv;
+  const pr=10+Math.sin(frame*.2)*3;
+  ctx.strokeStyle='#ffd97a';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(mx,my,pr,0,7);ctx.stroke();
+  ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(mx,my,3.5,0,7);ctx.fill()}
+ ctx.restore();
  // malam
  const hr=S.clock/60;let dark=0;
  if(hr>=18)dark=Math.min(.55,(hr-18)/4*.55);else if(hr<6)dark=.4;
@@ -393,25 +535,36 @@ function updateHUD(){document.getElementById('hud').innerHTML=
 // ---------- LOOP ----------
 let last=0,saveT=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
- if(S.started&&!panel.classList.contains('open')){
+ if(S.started&&!panel.classList.contains('open')&&!mapOpen){
   let dx=joyVec.x,dy=joyVec.y;
   if(keys['a']||keys['arrowleft'])dx-=1;if(keys['d']||keys['arrowright'])dx+=1;
   if(keys['w']||keys['arrowup'])dy-=1;if(keys['s']||keys['arrowdown'])dy+=1;
+  if(dx||dy)clearTarget(); // input manual membatalkan tap-to-move
+  else if(movePath.length){const wp=movePath[0];
+   const wx=wp.x-S.px,wy=wp.y-S.py,wd=Math.hypot(wx,wy);
+   if(wd<0.18){movePath.shift();
+    if(!movePath.length){const doAct=pendingAction;clearTarget();vel={x:0,y:0};
+     if(doAct)setTimeout(()=>action(),60)}}
+   else{dx=wx/wd;dy=wy/wd}}
   const d=Math.hypot(dx,dy);
-  if(d>.15){dx/=Math.max(1,d);dy/=Math.max(1,d);S.fx=dx;S.fy=dy;
-   const onWater=tiles[Math.floor(S.py)]&&tiles[Math.floor(S.py)][Math.floor(S.px)]==='water';
-   const sp=(onWater?2.6:4.4)*dt;
-   const nx=S.px+dx*sp,ny=S.py+dy*sp;
+  const onWater=tiles[Math.floor(S.py)]&&tiles[Math.floor(S.py)][Math.floor(S.px)]==='water';
+  const maxSp=onWater?3.4:5.2; // kecepatan jalan pas, perahu sedikit lebih lambat
+  let tvx=0,tvy=0;
+  if(d>0.05){const mag=Math.min(1,d);tvx=dx/d*mag*maxSp;tvy=dy/d*mag*maxSp;S.fx=dx/d;S.fy=dy/d}
+  const acc=1-Math.pow(0.0001,dt); // akselerasi/rem halus
+  vel.x+=(tvx-vel.x)*acc;vel.y+=(tvy-vel.y)*acc;
+  if(Math.abs(vel.x)>0.02||Math.abs(vel.y)>0.02){
+   const nx=S.px+vel.x*dt,ny=S.py+vel.y*dt;
    const blocked=(x,y)=>BUILDINGS.some(b=>x>b.x&&x<b.x+b.w&&y>b.y+.4&&y<b.y+b.h);
-   if(nx>1&&nx<MW-1&&!blocked(nx,S.py))S.px=nx;
-   if(ny>1&&ny<MH-1&&!blocked(S.px,ny))S.py=ny;}
+   if(nx>1&&nx<MW-1&&!blocked(nx,S.py))S.px=nx;else vel.x=0;
+   if(ny>1&&ny<MH-1&&!blocked(S.px,ny))S.py=ny;else vel.y=0;}
   S.clock+=dt*2.2; // 1 hari game ≈ 8 menit nyata
   if(S.clock>=1440){S.clock=1439;toast('🌙 Sudah tengah malam, pulang tidur yuk!')}
   saveT+=dt;if(saveT>5){saveT=0;save()}
  }
  draw()}
 requestAnimationFrame(loop);
-refreshTools();
+refreshTools();document.getElementById('povBtn').textContent=S.pov?'🔝':'🚁';
 document.getElementById('playBtn').onclick=()=>{audio();S.started=1;startMusic();
  document.getElementById('title').style.display='none';save();
  toast('🌾 Selamat datang di Kampung Panen Nusantara! Cangkul kebun di bawah rumahmu.')};
